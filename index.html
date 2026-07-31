@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schach gegen KI</title>
+
+<link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <h1>Schach gegen KI</h1>
+  </header>
+
+  <section id="apiKeySection" class="panel">
+    <label for="apiKeyInput">Groq API Key</label>
+    <div class="key-row">
+      <input type="password" id="apiKeyInput" placeholder="gsk_..." autocomplete="off">
+      <button id="toggleKeyVisibility" type="button" title="Anzeigen/Verbergen">👁</button>
+      <button id="saveKeyBtn" type="button">Speichern</button>
+      <button id="clearKeyBtn" type="button">Löschen</button>
+    </div>
+    <p class="warning">
+      ⚠️ Dein API-Key wird im Klartext im lokalen Speicher deines Browsers gespeichert und direkt
+      von deinem Browser an Groq gesendet. Nutze dies nur auf einem vertrauenswürdigen, privaten
+      Rechner. Kostenlosen Key erhältst du unter
+      <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>.
+    </p>
+  </section>
+
+  <main class="game-area">
+    <div class="board-column">
+      <div id="boardWrapper" class="board-wrapper">
+        <div id="board"></div>
+        <div id="promotionOverlay" class="promotion-overlay hidden">
+          <div class="promotion-box">
+            <p>Bauernumwandlung — Figur wählen:</p>
+            <div class="promotion-choices">
+              <button type="button" class="promotion-choice" data-piece="q">Dame</button>
+              <button type="button" class="promotion-choice" data-piece="r">Turm</button>
+              <button type="button" class="promotion-choice" data-piece="b">Läufer</button>
+              <button type="button" class="promotion-choice" data-piece="n">Springer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="statusBar" class="status-bar">Bereit</div>
+      <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="controls">
+        <label for="colorSelect">Ich spiele als:</label>
+        <select id="colorSelect">
+          <option value="w">Weiß</option>
+          <option value="b">Schwarz</option>
+          <option value="random">Zufall</option>
+        </select>
+        <label for="difficultySlider">
+          Schwierigkeit: <span id="difficultyLabel">Mittel</span>
+        </label>
+        <input type="range" id="difficultySlider" min="1" max="5" step="1" value="3">
+        <p id="difficultyHint" class="hint"></p>
+
+        <button id="newGameBtn" type="button">Neues Spiel</button>
+        <button id="undoBtn" type="button">Zurück</button>
+      </div>
+
+      <h2>Zugliste</h2>
+      <ol id="moveList" class="move-list"></ol>
+    </aside>
+  </main>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="ai-opponent.js"></script>
+<script src="chess-ui.js"></script>
+</body>
+</html>

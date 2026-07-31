@@ -1,0 +1,266 @@
+:root {
+  color-scheme: light dark;
+  --bg: #1e1e24;
+  --panel-bg: #2a2a33;
+  --text: #eee;
+  --muted: #a0a0ab;
+  --accent: #6b9dfc;
+  --warning-bg: #4a3620;
+  --warning-text: #f0c987;
+  --error-bg: #4a2020;
+  --error-text: #f28b8b;
+  --success-bg: #204a2c;
+  --success-text: #8bf2a0;
+  --border: #3d3d47;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.panel label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.key-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.key-row input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+button {
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--accent);
+  color: #101014;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#toggleKeyVisibility, #clearKeyBtn {
+  background: var(--panel-bg);
+  color: var(--text);
+}
+
+.warning {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--warning-text);
+  background: var(--warning-bg);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+}
+
+.game-area {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.board-column {
+  flex: 0 0 auto;
+  width: 400px;
+  max-width: 100%;
+}
+
+.board-wrapper {
+  position: relative;
+  width: 400px;
+  max-width: 100%;
+}
+
+#board {
+  width: 400px;
+  max-width: 100%;
+}
+
+.promotion-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 14, 0.75);
+  z-index: 10;
+}
+
+.promotion-overlay.hidden {
+  display: none;
+}
+
+.promotion-box {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.promotion-box p {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.promotion-choices {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.status-bar {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.toast {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.toast.hidden {
+  display: none;
+}
+
+.toast.error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.toast.info {
+  background: var(--panel-bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.toast.success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.side-panel {
+  flex: 1 1 220px;
+  min-width: 220px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.controls label {
+  font-weight: 600;
+}
+
+.controls input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.controls input[type="range"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#difficultyLabel {
+  color: var(--accent);
+}
+
+.hint {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.controls select {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel-bg);
+  color: var(--text);
+}
+
+.side-panel h2 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+}
+
+.move-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.move-list li {
+  padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 0.9rem;
+}
+
+.move-list li:last-child {
+  border-bottom: none;
+}
